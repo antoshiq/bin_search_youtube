@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты бутстрэпа</title>
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+        main.container { padding-top: 2rem; padding-bottom: 3rem; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; }
+        .top-bar h2 { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <div class="top-bar">
+        <h2>Результаты бутстрэпа</h2>
+        <a href="/" role="button" class="outline secondary">← На главную</a>
+    </div>
+
+    <article>
+        {{result.summary}}
+    </article>
+
+    {% if result.video_check %}
+    <h3>Сравнение видоса с 95% доверительным интервалом</h3>
+        {% if result.video_check.not_found %}
+        <article>Видос с ID <b>{{result.video_check.video_id}}</b> не найден в датасете.</article>
+        {% else %}
+        <figure>
+            <table class="striped">
+                <thead>
+                    <tr>
+                        <th>Вердикт</th>
+                        <th>Значение ({{result.column}})</th>
+                        <th>К оценке</th>
+                        <th>Канал</th>
+                        <th>Видео</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>{{result.video_check.verdict}}</b></td>
+                        <td>{{result.video_check.value}}</td>
+                        <td>{% if result.video_check.ratio is not none %}{{result.video_check.ratio}}x{% else %}-{% endif %}</td>
+                        <td><a href="https://youtube.com/channel/{{result.video_check.video.channel_id}}">{{result.video_check.video.channel}}</a></td>
+                        <td><a href="{{result.video_check.video.link}}">{{result.video_check.video.title}}</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </figure>
+        {% endif %}
+    {% endif %}
+
+    <figure>
+        <table class="striped">
+            <thead>
+                <tr>
+                    <th>Параметр</th>
+                    <th>Значение</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Поле</td>
+                    <td>{{result.column}}</td>
+                </tr>
+                <tr>
+                    <td>Статистика</td>
+                    <td>{{result.stat}}</td>
+                </tr>
+                <tr>
+                    <td>Размер выборки</td>
+                    <td>{{result.sample_size}}</td>
+                </tr>
+                <tr>
+                    <td>Повторений бутстрэпа (repeats)</td>
+                    <td>{{result.n_iter}}</td>
+                </tr>
+                <tr>
+                    <td>Seed</td>
+                    <td>{{result.seed}}</td>
+                </tr>
+                <tr>
+                    <td>Исходная оценка</td>
+                    <td>{{result.original}}</td>
+                </tr>
+                <tr>
+                    <td>Среднее по бутстрэпу</td>
+                    <td>{{result.boot_mean}}</td>
+                </tr>
+                <tr>
+                    <td>95% доверительный интервал</td>
+                    <td><b>[{{result.ci_low}} ; {{result.ci_high}}]</b></td>
+                </tr>
+                <tr>
+                    <td>Стандартная ошибка</td>
+                    <td>{{result.std_err}}</td>
+                </tr>
+                <tr>
+                    <td>Видосов ниже 95% ДИ</td>
+                    <td>{{result.below_pct}}%</td>
+                </tr>
+                <tr>
+                    <td>Видосов внутри 95% ДИ</td>
+                    <td>{{result.inside_count}}</td>
+                </tr>
+                <tr>
+                    <td>Видосов выше 95% ДИ</td>
+                    <td>{{result.above_pct}}%</td>
+                </tr>
+            </tbody>
+        </table>
+    </figure>
+</main>
+</body>
+</html>

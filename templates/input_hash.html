@@ -1,29 +1,51 @@
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск по ID</title>
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
     >
-
+    <style>
+        main.container { padding-top: 2rem; padding-bottom: 3rem; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; }
+        .top-bar h2 { margin-bottom: 0; }
+    </style>
 </head>
-<div>
-    <table>
-        <tr>
-            <th>Канал</th>
-            <th>Видео</th>
-            <th>Просмотры</th>
-            <th>Лайки</th>
-            <th>Комментарии</th>
-        </tr>
-        {% if result %}
-        <tr>
-            <td><a href="https://youtube.com/channel/{{result.channel_id}}">{{result.channel}}</a></td>
-            <td><a href="{{result.link}}">{{result.title}}</a></td>
-            <td>{{result.view_count}}</td>
-            <td>{{result.like_count}}</td>
-            <td>{{result.comment_count}}</td>
-        </tr>
-        {% endif %}
-    </table>
-</div>
+<body>
+<main class="container">
+    <div class="top-bar">
+        <h2>Поиск по ID (MyHashMap)</h2>
+        <a href="/" role="button" class="outline secondary">← На главную</a>
+    </div>
+    {% if result %}
+    <figure>
+        <table class="striped">
+            <thead>
+                <tr>
+                    <th>Канал</th>
+                    <th>Видео</th>
+                    <th>Просмотры</th>
+                    <th>Лайки</th>
+                    <th>Комментарии</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><a href="https://youtube.com/channel/{{result.channel_id}}">{{result.channel}}</a></td>
+                    <td><a href="{{result.link}}">{{result.title}}</a></td>
+                    <td>{{result.view_count}}</td>
+                    <td>{{result.like_count}}</td>
+                    <td>{{result.comment_count}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </figure>
+    {% else %}
+    <article>Видос с таким ID не найден.</article>
+    {% endif %}
+</main>
+</body>
+</html>

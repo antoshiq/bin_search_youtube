@@ -1,51 +1,169 @@
-<!-- <h1>МЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯУ</h1> -->
-
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Dataset Analytics</title>
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
     >
-
+    <style>
+        main.container {
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+        }
+        .header-block {
+            margin-bottom: 1.5rem;
+        }
+        .header-block p {
+            color: var(--pico-muted-color);
+            margin-top: 0.25rem;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 1.25rem;
+        }
+        .cards-grid article {
+            margin-bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cards-grid article h4 {
+            margin-bottom: 0.75rem;
+        }
+        .cards-grid form {
+            margin-bottom: 0;
+        }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+        article input[type="submit"] {
+            margin-bottom: 0;
+        }
+    </style>
 </head>
+<body>
+<main class="container">
+    <div class="header-block">
+        <h1>Анализ датасета YouTube-видосов</h1>
+        <p>155 669 видео — бинпоиск, хэш-таблица, куча, бутстрэп, MinHash + LSH и Isolation Forest</p>
+    </div>
 
-<h1>Подсчет всякого для датасета видосов ютуб</h1>
+    <div class="cards-grid">
+        <article>
+            <h4>Топ-K видосов через кучу (MyHeap)</h4>
+            <form action="./heap">
+                <div class="row-2">
+                    <select name="metric">
+                        <option value="views">Просмотры</option>
+                        <option value="likes">Лайки</option>
+                        <option value="comms">Комментарии</option>
+                        <option value="engage">Вовлеченность</option>
+                    </select>
+                    <input type="text" name="k" value="10" placeholder="Сколько видосов (k)">
+                </div>
+                <input type="submit" value="Найти">
+            </form>
+        </article>
 
-<div>
-    <p>Сортировка по кол-ву просмотров</p>
-    <form action="./results">
-        <input type="text" name="views">
-        <input type="submit" value="Найти">
-    </form>
-</div>
-<br>
-<div>
-    <p>Сортировка по кол-ву лайков</p>
-    <form action="./results">
-        <input type="text" name="likes">
-        <input type="submit" value="Найти">
-    </form>
-</div>
-<br>
-<div>
-    <p>Сортировка по кол-ву комментариев</p>
-    <form action="./results">
-        <input type="text" name="comms">
-        <input type="submit" value="Найти">
-    </form>
-</div>
-<br>
-<div>
-    <p>Сортировка по коэфициенту вовлеченности</p>
-    <form action="./results">
-        <input type="text" name="engage">
-        <input type="submit" value="Найти">
-    </form>
-</div>
-<div>
-    <p>Поиск по id-шнику видоса</p>
-    <form action="./result">
-        <input type="text" name="id">
-        <input type="submit" value="Найти">
-    </form>
-</div>
+        <article>
+            <h4>Бутстрэп (95% ДИ и проверка видоса)</h4>
+            <form action="./bootstrap">
+                <div class="row-2">
+                    <select name="column">
+                        <option value="view_count">Просмотры</option>
+                        <option value="like_count">Лайки</option>
+                        <option value="comment_count">Комментарии</option>
+                        <option value="engagement_rate">Вовлеченность</option>
+                    </select>
+                    <select name="stat">
+                        <option value="mean">Среднее</option>
+                        <option value="median">Медиана</option>
+                    </select>
+                </div>
+                <div class="row-2">
+                    <input type="text" name="n_iter" value="1000" placeholder="Повторения (repeats)">
+                    <input type="text" name="seed" value="42" placeholder="Seed">
+                </div>
+                <input type="text" name="video_id" placeholder="ID видоса для сравнения (необязательно)">
+                <input type="submit" value="Посчитать">
+            </form>
+        </article>
+
+        <article>
+            <h4>Поиск похожих видосов (MinHash + LSH)</h4>
+            <form action="./similar">
+                <input type="text" name="query" placeholder="Название или id видоса">
+                <input type="submit" value="Найти">
+            </form>
+        </article>
+
+        <article>
+            <h4>Поиск аномалий (Isolation Forest)</h4>
+            <form action="./anomalies">
+                <div class="row-2">
+                    <input type="text" name="contamination" value="0.001" placeholder="Доля аномалий (0.001)">
+                    <input type="text" name="count" value="50" placeholder="Сколько вывести">
+                </div>
+                <input type="submit" value="Найти">
+            </form>
+        </article>
+
+        <article>
+            <h4>Поиск по ID видоса (MyHashMap)</h4>
+            <form action="./result">
+                <fieldset role="group">
+                    <input type="text" name="id" placeholder="Например: C91854vbs8I">
+                    <input type="submit" value="Найти">
+                </fieldset>
+            </form>
+        </article>
+
+        <article>
+            <h4>Бинпоиск по просмотрам</h4>
+            <form action="./results">
+                <fieldset role="group">
+                    <input type="text" name="views" placeholder="Просмотров больше чем...">
+                    <input type="submit" value="Найти">
+                </fieldset>
+            </form>
+        </article>
+
+        <article>
+            <h4>Бинпоиск по лайкам</h4>
+            <form action="./results">
+                <fieldset role="group">
+                    <input type="text" name="likes" placeholder="Лайков больше чем...">
+                    <input type="submit" value="Найти">
+                </fieldset>
+            </form>
+        </article>
+
+        <article>
+            <h4>Бинпоиск по комментариям</h4>
+            <form action="./results">
+                <fieldset role="group">
+                    <input type="text" name="comms" placeholder="Комментариев больше чем...">
+                    <input type="submit" value="Найти">
+                </fieldset>
+            </form>
+        </article>
+
+        <article>
+            <h4>Бинпоиск по вовлеченности</h4>
+            <form action="./results">
+                <fieldset role="group">
+                    <input type="text" name="engage" placeholder="Например: 0.5 или 100">
+                    <input type="submit" value="Найти">
+                </fieldset>
+            </form>
+        </article>
+    </div>
+</main>
+</body>
+</html>

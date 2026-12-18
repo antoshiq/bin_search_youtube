@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аномальные видосы (Isolation Forest)</title>
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <style>
+        main.container { padding-top: 2rem; padding-bottom: 3rem; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; }
+        .top-bar h2 { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <div class="top-bar">
+        <h2>Аномальные видосы (Isolation Forest)</h2>
+        <a href="/" role="button" class="outline secondary">← На главную</a>
+    </div>
+    <figure>
+        <table class="striped">
+            <thead>
+                <tr>
+                    <th>Score</th>
+                    <th>Вовлеченность</th>
+                    <th>Канал</th>
+                    <th>Видео</th>
+                    <th>Просмотры</th>
+                    <th>Лайки</th>
+                    <th>Комментарии</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in result %}
+                <tr>
+                    <td><b>{{i.score}}</b></td>
+                    <td>{{i.engage}}</td>
+                    <td><a href="https://youtube.com/channel/{{i.channel_id}}">{{i.channel}}</a></td>
+                    <td><a href="{{i.link}}">{{i.title}}</a></td>
+                    <td>{{i.view_count}}</td>
+                    <td>{{i.like_count}}</td>
+                    <td>{{i.comment_count}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </figure>
+</main>
+</body>
+</html>
